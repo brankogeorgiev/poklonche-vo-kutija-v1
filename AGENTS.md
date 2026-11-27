@@ -28,3 +28,4 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+- Copy lives in src/lib/i18n.tsx dictionary (mk/en); gift boxes in src/lib/boxes.ts — single sources for text and catalog.

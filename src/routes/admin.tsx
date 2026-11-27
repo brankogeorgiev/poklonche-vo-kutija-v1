@@ -1,0 +1,120 @@
+import { createFileRoute } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
+import { toast } from "sonner";
+import type { Session } from "@supabase/supabase-js";
+import { supabase } from "@/integrations/supabase/client";
+import { boxes } from "@/lib/boxes";
+
+export const Route = createFileRoute("/admin")({
+  head: () => ({
+    meta: [
+      { title: "Нарачки — админ | Поклонче" },
+      { name: "description", content: "Преглед на нарачките за Поклонче." },
+      { property: "og:title", content: "Нарачки — админ | Поклонче" },
+      { property: "og:description", content: "Админ преглед на нарачки." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
+      { name: "robots", content: "noindex" },
+    ],
+  }),
+  component: Admin,
+});
+
+type OrderRow = { id: string; box_id: string; customer_name: string; phone: string; email: string | null; address: string; delivery_date: string | null; gift_message: string | null; notes: string | null; status: string; created_at: string };
+const statuses = ["new", "in_progress", "delivered"] as const;
+const statusLabel: Record<string, string> = { new: "Нова", in_progress: "Во изработка", delivered: "Доставена" };
+
+function Admin() {
+  const [session, setSession] = useState<Session | null>(null);
+  const [ready, setReady] = useState(false);
+  useEffect(() => {
+    supabase.auth.getSession().then(({ data }) => { setSession(data.session); setReady(true); });
+    const { data } = supabase.auth.onAuthStateChange((_e, s) => setSession(s));
+    return () => data.subscription.unsubscribe();
+  }, []);
+  if (!ready) return null;
+  return session ? <Orders /> : <Login />;
+}
+
+function Login() {
+  const [mode, setMode] = useState<"in" | "up">("in");
+  const [busy, setBusy] = useState(false);
+  async function submit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const fd = new FormData(e.currentTarget);
+    const email = String(fd.get("email")), password = String(fd.get("password"));
+    setBusy(true);
+    const { error } = mode === "in"
+      ? await supabase.auth.signInWithPassword({ email, password })
+      : await supabase.auth.signUp({ email, password, options: { emailRedirectTo: `${window.location.origin}/admin` } });
+    setBusy(false);
+    if (error) toast.error(error.message);
+    else if (mode === "up") toast.success("Проверете ја е-поштата за потврда.");
+  }
+  const field = "w-full rounded-lg border border-input bg-card px-3 py-2";
+  return (
+    <section className="mx-auto max-w-sm px-4 py-20">
+      <h1 className="text-4xl text-primary text-center mb-6">Админ</h1>
+      <form onSubmit={submit} className="space-y-3">
+        <input name="email" type="email" required placeholder="Е-пошта" className={field} />
+        <input name="password" type="password" required minLength={6} placeholder="Лозинка" className={field} />
+        <button disabled={busy} className="w-full rounded-full bg-primary py-3 text-primary-foreground">{mode === "in" ? "Најава" : "Креирај сметка"}</button>
+      </form>
+      <button onClick={() => setMode(mode === "in" ? "up" : "in")} className="mt-4 w-full text-sm text-muted-foreground underline">
+        {mode === "in" ? "Немате сметка? Регистрирајте се" : "Имате сметка? Најавете се"}
+      </button>
+    </section>
+  );
+}
+
+function Orders() {
+  const [rows, setRows] = useState<OrderRow[] | null>(null);
+  const [isAdmin, setIsAdmin] = useState<boolean | null>(null);
+  async function load() {
+    const { data: u } = await supabase.auth.getUser();
+    const { data: admin } = await supabase.rpc("has_role", { _user_id: u.user!.id, _role: "admin" });
+    setIsAdmin(!!admin);
+    if (!admin) return;
+    const { data } = await supabase.from("orders").select("*").order("created_at", { ascending: false });
+    setRows((data ?? []) as OrderRow[]);
+  }
+  useEffect(() => { load(); }, []);
+  async function setStatus(id: string, status: string) {
+    const { error } = await supabase.from("orders").update({ status }).eq("id", id);
+    if (error) toast.error(error.message); else setRows((r) => r?.map((o) => (o.id === id ? { ...o, status } : o)) ?? null);
+  }
+  const signOut = () => supabase.auth.signOut();
+  if (isAdmin === false) return (
+    <section className="mx-auto max-w-md px-4 py-20 text-center">
+      <p>Оваа сметка нема пристап до нарачките.</p>
+      <button onClick={signOut} className="mt-4 underline">Одјава</button>
+    </section>
+  );
+  return (
+    <section className="mx-auto max-w-6xl px-4 py-12">
+      <div className="flex justify-between items-center mb-6">
+        <h1 className="text-4xl text-primary">Нарачки</h1>
+        <button onClick={signOut} className="text-sm underline">Одјава</button>
+      </div>
+      {rows === null ? <p>...</p> : rows.length === 0 ? <p className="text-muted-foreground">Сè уште нема нарачки.</p> : (
+        <div className="space-y-4">
+          {rows.map((o) => (
+            <div key={o.id} className="rounded-2xl bg-card p-5 grid md:grid-cols-[1fr_auto] gap-4">
+              <div className="text-sm space-y-1">
+                <p className="font-display text-2xl">{boxes.find((b) => b.id === o.box_id)?.name.mk ?? o.box_id}</p>
+                <p><b>{o.customer_name}</b> · {o.phone}{o.email ? ` · ${o.email}` : ""}</p>
+                <p>{o.address}{o.delivery_date ? ` · ${o.delivery_date}` : ""}</p>
+                {o.gift_message && <p className="italic">„{o.gift_message}“</p>}
+                {o.notes && <p className="text-muted-foreground">{o.notes}</p>}
+                <p className="text-xs text-muted-foreground">{new Date(o.created_at).toLocaleString("mk-MK")}</p>
+              </div>
+              <select value={o.status} onChange={(e) => setStatus(o.id, e.target.value)} className="h-10 rounded-lg border border-input bg-background px-3">
+                {statuses.map((s) => <option key={s} value={s}>{statusLabel[s]}</option>)}
+              </select>
+            </div>
+          ))}
+        </div>
+      )}
+    </section>
+  );
+}
