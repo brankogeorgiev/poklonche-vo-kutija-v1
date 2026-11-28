@@ -19,40 +19,49 @@ export type Database = {
           address: string
           box_id: string
           created_at: string
+          custom_details: Json | null
           customer_name: string
           delivery_date: string | null
           email: string | null
+          fulfillment: string
           gift_message: string | null
           id: string
           notes: string | null
           phone: string
           status: string
+          total_price: number | null
         }
         Insert: {
           address: string
           box_id: string
           created_at?: string
+          custom_details?: Json | null
           customer_name: string
           delivery_date?: string | null
           email?: string | null
+          fulfillment?: string
           gift_message?: string | null
           id?: string
           notes?: string | null
           phone: string
           status?: string
+          total_price?: number | null
         }
         Update: {
           address?: string
           box_id?: string
           created_at?: string
+          custom_details?: Json | null
           customer_name?: string
           delivery_date?: string | null
           email?: string | null
+          fulfillment?: string
           gift_message?: string | null
           id?: string
           notes?: string | null
           phone?: string
           status?: string
+          total_price?: number | null
         }
         Relationships: []
       }

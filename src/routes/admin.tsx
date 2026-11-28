@@ -20,7 +20,7 @@ export const Route = createFileRoute("/admin")({
   component: Admin,
 });
 
-type OrderRow = { id: string; box_id: string; customer_name: string; phone: string; email: string | null; address: string; delivery_date: string | null; gift_message: string | null; notes: string | null; status: string; created_at: string };
+type OrderRow = { id: string; box_id: string; customer_name: string; phone: string; email: string | null; address: string; delivery_date: string | null; gift_message: string | null; notes: string | null; status: string; created_at: string; fulfillment: string; total_price: number | null; custom_details: unknown };
 const statuses = ["new", "in_progress", "delivered"] as const;
 const statusLabel: Record<string, string> = { new: "Нова", in_progress: "Во изработка", delivered: "Доставена" };
 
@@ -101,9 +101,11 @@ function Orders() {
           {rows.map((o) => (
             <div key={o.id} className="rounded-2xl bg-card p-5 grid md:grid-cols-[1fr_auto] gap-4">
               <div className="text-sm space-y-1">
-                <p className="font-display text-2xl">{boxes.find((b) => b.id === o.box_id)?.name.mk ?? o.box_id}</p>
+                <p className="font-display text-2xl">{o.box_id === "custom" ? "Сопствена кутија" : boxes.find((b) => b.id === o.box_id)?.name.mk ?? o.box_id}{o.total_price ? ` · ${o.total_price} ден.` : ""}</p>
+                {Array.isArray(o.custom_details) && <ul className="list-disc pl-5">{(o.custom_details as string[]).map((l) => <li key={l}>{l}</li>)}</ul>}
+                <p className="font-medium">{o.fulfillment === "pickup" ? "Лично подигнување" : "Достава"}</p>
                 <p><b>{o.customer_name}</b> · {o.phone}{o.email ? ` · ${o.email}` : ""}</p>
-                <p>{o.address}{o.delivery_date ? ` · ${o.delivery_date}` : ""}</p>
+                <p>{o.address || "—"}{o.delivery_date ? ` · ${o.delivery_date}` : ""}</p>
                 {o.gift_message && <p className="italic">„{o.gift_message}“</p>}
                 {o.notes && <p className="text-muted-foreground">{o.notes}</p>}
                 <p className="text-xs text-muted-foreground">{new Date(o.created_at).toLocaleString("mk-MK")}</p>

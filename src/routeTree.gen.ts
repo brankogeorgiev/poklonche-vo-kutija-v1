@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as BoxesRouteImport } from './routes/boxes'
+import { Route as CustomRouteImport } from './routes/custom'
 import { Route as OrderRouteImport } from './routes/order'
 
 const IndexRoute = IndexRouteImport.update({
@@ -35,6 +36,11 @@ const BoxesRoute = BoxesRouteImport.update({
   path: '/boxes',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CustomRoute = CustomRouteImport.update({
+  id: '/custom',
+  path: '/custom',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const OrderRoute = OrderRouteImport.update({
   id: '/order',
   path: '/order',
@@ -46,6 +52,7 @@ export interface FileRoutesByFullPath {
   '/about': typeof AboutRoute
   '/admin': typeof AdminRoute
   '/boxes': typeof BoxesRoute
+  '/custom': typeof CustomRoute
   '/order': typeof OrderRoute
 }
 export interface FileRoutesByTo {
@@ -53,6 +60,7 @@ export interface FileRoutesByTo {
   '/about': typeof AboutRoute
   '/admin': typeof AdminRoute
   '/boxes': typeof BoxesRoute
+  '/custom': typeof CustomRoute
   '/order': typeof OrderRoute
 }
 export interface FileRoutesById {
@@ -61,14 +69,15 @@ export interface FileRoutesById {
   '/about': typeof AboutRoute
   '/admin': typeof AdminRoute
   '/boxes': typeof BoxesRoute
+  '/custom': typeof CustomRoute
   '/order': typeof OrderRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/about' | '/admin' | '/boxes' | '/order'
+  fullPaths: '/' | '/about' | '/admin' | '/boxes' | '/custom' | '/order'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/about' | '/admin' | '/boxes' | '/order'
-  id: '__root__' | '/' | '/about' | '/admin' | '/boxes' | '/order'
+  to: '/' | '/about' | '/admin' | '/boxes' | '/custom' | '/order'
+  id: '__root__' | '/' | '/about' | '/admin' | '/boxes' | '/custom' | '/order'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -76,6 +85,7 @@ export interface RootRouteChildren {
   AboutRoute: typeof AboutRoute
   AdminRoute: typeof AdminRoute
   BoxesRoute: typeof BoxesRoute
+  CustomRoute: typeof CustomRoute
   OrderRoute: typeof OrderRoute
 }
 
@@ -109,6 +119,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BoxesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/custom': {
+      id: '/custom'
+      path: '/custom'
+      fullPath: '/custom'
+      preLoaderRoute: typeof CustomRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/order': {
       id: '/order'
       path: '/order'
@@ -124,6 +141,7 @@ const rootRouteChildren: RootRouteChildren = {
   AboutRoute: AboutRoute,
   AdminRoute: AdminRoute,
   BoxesRoute: BoxesRoute,
+  CustomRoute: CustomRoute,
   OrderRoute: OrderRoute,
 }
 export const routeTree = rootRouteImport

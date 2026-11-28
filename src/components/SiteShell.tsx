@@ -14,6 +14,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
           <nav className="hidden sm:flex items-center gap-6">
             <Link to="/" className={link} activeOptions={{ exact: true }} activeProps={{ className: "text-primary" }}>{t("nav_home")}</Link>
             <Link to="/boxes" className={link} activeProps={{ className: "text-primary" }}>{t("nav_boxes")}</Link>
+            <Link to="/custom" className={link} activeProps={{ className: "text-primary" }}>{t("nav_custom")}</Link>
             <Link to="/about" className={link} activeProps={{ className: "text-primary" }}>{t("nav_about")}</Link>
           </nav>
           <div className="flex items-center gap-3">
@@ -28,6 +29,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
         <nav className="sm:hidden flex justify-center gap-6 pb-2">
           <Link to="/" className={link}>{t("nav_home")}</Link>
           <Link to="/boxes" className={link}>{t("nav_boxes")}</Link>
+          <Link to="/custom" className={link}>{t("nav_custom")}</Link>
           <Link to="/about" className={link}>{t("nav_about")}</Link>
         </nav>
       </header>
