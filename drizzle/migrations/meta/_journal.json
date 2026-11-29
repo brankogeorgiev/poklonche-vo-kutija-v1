@@ -15,6 +15,13 @@
       "when": 1795856670005,
       "tag": "0001_custom_boxes_and_pickup",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1795957868211,
+      "tag": "0002_pickup_settings",
+      "breakpoints": true
     }
   ]
 }

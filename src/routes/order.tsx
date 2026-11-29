@@ -24,7 +24,7 @@ export const Route = createFileRoute("/order")({
 function Order() {
   const { t, lang } = useLang();
   const { box } = Route.useSearch();
-  const [boxId, setBoxId] = useState(box && boxes.some((b) => b.id === box) ? box : boxes[0]!.id);
+  const [boxId, setBoxId] = useState(box && boxes.some((b) => b.id === box) ? box : boxes[0]?.id ?? "box1");
   const [done, setDone] = useState(false);
   const selected = boxes.find((b) => b.id === boxId);
   if (done) return <ThankYou onReset={() => setDone(false)} />;

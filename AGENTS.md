@@ -29,3 +29,6 @@ use the editor.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
 - Copy lives in src/lib/i18n.tsx dictionary (mk/en); gift boxes in src/lib/boxes.ts — single sources for text and catalog.
+
+- Pickup settings use a singleton public shop_settings row with admin-only updates; checkout and admin share its query so changes reach both order flows.
+- Shared OrderForm handles predefined and custom orders; orderFieldsSchema and database validation enforce pickup/delivery requirements.

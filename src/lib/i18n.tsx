@@ -4,11 +4,15 @@ export type Lang = "mk" | "en";
 
 const dict = {
   mk: {
+    pickup_pending: "Локацијата за подигнување ќе биде потврдена со нарачката.",
+    settings_title: "Поставки", pickup_address: "Адреса за подигнување", settings_save: "Зачувај адреса",
+    settings_saved: "Адресата е зачувана.", settings_error: "Адресата не може да се зачува или вчита. Обидете се повторно.",
+
     nav_custom: "Направи своја", custom_title: "Направи своја кутија", custom_text: "Состави подарок чекор по чекор.",
     next: "Следно", back: "Назад", pick_one: "Изберете една опција", pick_many: "Изберете колку сакате (опционално)",
     step_message: "Порака", step_review: "Преглед и нарачка", total: "Вкупно", custom_box: "Сопствена кутија",
     f_fulfillment: "Начин на преземање", delivery: "Достава на адреса", pickup: "Лично подигнување",
-    pickup_info: "Адреса за подигнување: [ќе биде дополнето]", f_pickup_date: "Датум за подигнување",
+    pickup_info: "Адреса за подигнување", f_pickup_date: "Датум за подигнување",
     nav_home: "Почетна", nav_boxes: "Кутии", nav_order: "Нарачај", nav_about: "За нас",
     tagline: "подароци со љубов",
     hero_title: "Подарок што кажува сè без зборови",
@@ -30,11 +34,15 @@ const dict = {
     footer: "Рачно составени подароци",
   },
   en: {
+    pickup_pending: "The pickup location will be confirmed with your order.",
+    settings_title: "Settings", pickup_address: "Pickup address", settings_save: "Save address",
+    settings_saved: "Address saved.", settings_error: "The address could not be saved or loaded. Please try again.",
+
     nav_custom: "Build your own", custom_title: "Build your own box", custom_text: "Put together a gift step by step.",
     next: "Next", back: "Back", pick_one: "Pick one option", pick_many: "Pick as many as you like (optional)",
     step_message: "Message", step_review: "Review and order", total: "Total", custom_box: "Custom box",
     f_fulfillment: "How to receive it", delivery: "Delivery to address", pickup: "Pickup",
-    pickup_info: "Pickup address: [to be added]", f_pickup_date: "Pickup date",
+    pickup_info: "Pickup address", f_pickup_date: "Pickup date",
     nav_home: "Home", nav_boxes: "Gift boxes", nav_order: "Order", nav_about: "About",
     tagline: "gifts made with love",
     hero_title: "A gift that says it all without words",

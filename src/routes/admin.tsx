@@ -3,6 +3,8 @@ import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import type { Session } from "@supabase/supabase-js";
 import { supabase } from "@/integrations/supabase/client";
+import { PickupSettings } from '@/components/PickupSettings';
+import { canEditPickupAddress } from '@/lib/order-validation';
 import { boxes } from "@/lib/boxes";
 
 export const Route = createFileRoute("/admin")({
@@ -72,8 +74,9 @@ function Orders() {
   const [isAdmin, setIsAdmin] = useState<boolean | null>(null);
   async function load() {
     const { data: u } = await supabase.auth.getUser();
-    const { data: admin } = await supabase.rpc("has_role", { _user_id: u.user!.id, _role: "admin" });
-    setIsAdmin(!!admin);
+    if (!u.user) { setIsAdmin(false); return; }
+    const { data: admin } = await supabase.rpc("has_role", { _user_id: u.user.id, _role: "admin" });
+    setIsAdmin(canEditPickupAddress(admin ? 'admin' : null));
     if (!admin) return;
     const { data } = await supabase.from("orders").select("*").order("created_at", { ascending: false });
     setRows((data ?? []) as OrderRow[]);
@@ -96,6 +99,7 @@ function Orders() {
         <h1 className="text-4xl text-primary">Нарачки</h1>
         <button onClick={signOut} className="text-sm underline">Одјава</button>
       </div>
+      {isAdmin && <PickupSettings />}
       {rows === null ? <p>...</p> : rows.length === 0 ? <p className="text-muted-foreground">Сè уште нема нарачки.</p> : (
         <div className="space-y-4">
           {rows.map((o) => (

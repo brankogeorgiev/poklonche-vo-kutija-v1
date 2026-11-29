@@ -65,6 +65,21 @@ export type Database = {
         }
         Relationships: []
       }
+      shop_settings: {
+        Row: {
+          id: string
+          pickup_address: string
+        }
+        Insert: {
+          id?: string
+          pickup_address?: string
+        }
+        Update: {
+          id?: string
+          pickup_address?: string
+        }
+        Relationships: []
+      }
       user_roles: {
         Row: {
           id: string
