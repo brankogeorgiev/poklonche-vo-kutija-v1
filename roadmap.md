@@ -2,3 +2,4 @@
 - [x] Complete and verify custom box ordering and pickup/delivery.
 - [x] Add administrator settings for the pickup address and display it during pickup checkout.
 - [x] Test saved orders, settings access, and desktop/mobile layouts.
+- [x] Add a header sign-in / account menu with sign-out that reflects the live session.

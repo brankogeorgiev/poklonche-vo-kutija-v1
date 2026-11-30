@@ -1,8 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
-import type { Session } from "@supabase/supabase-js";
 import { supabase } from "@/integrations/supabase/client";
+import { useAuthSession } from "@/lib/auth-session";
 import { PickupSettings } from '@/components/PickupSettings';
 import { canEditPickupAddress } from '@/lib/order-validation';
 import { boxes } from "@/lib/boxes";
@@ -27,13 +27,7 @@ const statuses = ["new", "in_progress", "delivered"] as const;
 const statusLabel: Record<string, string> = { new: "Нова", in_progress: "Во изработка", delivered: "Доставена" };
 
 function Admin() {
-  const [session, setSession] = useState<Session | null>(null);
-  const [ready, setReady] = useState(false);
-  useEffect(() => {
-    supabase.auth.getSession().then(({ data }) => { setSession(data.session); setReady(true); });
-    const { data } = supabase.auth.onAuthStateChange((_e, s) => setSession(s));
-    return () => data.subscription.unsubscribe();
-  }, []);
+  const { session, ready } = useAuthSession();
   if (!ready) return null;
   return session ? <Orders /> : <Login />;
 }
@@ -86,7 +80,7 @@ function Orders() {
     const { error } = await supabase.from("orders").update({ status }).eq("id", id);
     if (error) toast.error(error.message); else setRows((r) => r?.map((o) => (o.id === id ? { ...o, status } : o)) ?? null);
   }
-  const signOut = () => supabase.auth.signOut();
+  const { signOut } = useAuthSession();
   if (isAdmin === false) return (
     <section className="mx-auto max-w-md px-4 py-20 text-center">
       <p>Оваа сметка нема пристап до нарачките.</p>

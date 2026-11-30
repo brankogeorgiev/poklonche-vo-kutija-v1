@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import logo from "@/assets/logo.png.asset.json";
+import { AuthButton } from "@/components/AuthButton";
 import { useLang } from "@/lib/i18n";
 
 export function SiteShell({ children }: { children: ReactNode }) {
@@ -17,13 +18,14 @@ export function SiteShell({ children }: { children: ReactNode }) {
             <Link to="/custom" className={link} activeProps={{ className: "text-primary" }}>{t("nav_custom")}</Link>
             <Link to="/about" className={link} activeProps={{ className: "text-primary" }}>{t("nav_about")}</Link>
           </nav>
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 sm:gap-3">
             <div className="flex rounded-full border border-border text-xs overflow-hidden">
               {(["mk", "en"] as const).map((l) => (
                 <button key={l} onClick={() => setLang(l)} className={`px-3 py-1 uppercase ${lang === l ? "bg-primary text-primary-foreground" : "text-foreground/70"}`}>{l}</button>
               ))}
             </div>
             <Link to="/order" search={{ box: undefined }} className="rounded-full bg-primary px-4 py-2 text-sm text-primary-foreground hover:bg-primary/90">{t("nav_order")}</Link>
+            <AuthButton />
           </div>
         </div>
         <nav className="sm:hidden flex justify-center gap-6 pb-2">

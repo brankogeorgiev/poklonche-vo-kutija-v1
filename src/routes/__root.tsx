@@ -13,6 +13,7 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { LangProvider } from "@/lib/i18n";
+import { AuthProvider } from "@/lib/auth-session";
 import { SiteShell } from "@/components/SiteShell";
 import { Toaster } from "@/components/ui/sonner";
 
@@ -128,9 +129,11 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <LangProvider>
-        <SiteShell>
-          <Outlet />
-        </SiteShell>
+        <AuthProvider>
+          <SiteShell>
+            <Outlet />
+          </SiteShell>
+        </AuthProvider>
         <Toaster />
       </LangProvider>
     </QueryClientProvider>
