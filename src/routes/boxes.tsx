@@ -1,5 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { boxes, formatPrice } from "@/lib/boxes";
+import { useQuery } from "@tanstack/react-query";
+import { formatPrice } from "@/lib/boxes";
+import { boxesOptions } from "@/lib/catalog";
 import { useLang } from "@/lib/i18n";
 
 export const Route = createFileRoute("/boxes")({
@@ -18,6 +20,7 @@ export const Route = createFileRoute("/boxes")({
 
 function Boxes() {
   const { t, lang } = useLang();
+  const boxes = (useQuery(boxesOptions).data ?? []).filter((b) => b.active);
   return (
     <section className="mx-auto max-w-6xl px-4 py-14">
       <h1 className="text-5xl text-primary text-center">{t("boxes_title")}</h1>

@@ -22,6 +22,13 @@
       "when": 1795957868211,
       "tag": "0002_pickup_settings",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1796113892932,
+      "tag": "0003_admin_catalog_and_texts",
+      "breakpoints": true
     }
   ]
 }

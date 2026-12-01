@@ -1,5 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { boxes, formatPrice } from "@/lib/boxes";
+import { useQuery } from "@tanstack/react-query";
+import { formatPrice } from "@/lib/boxes";
+import { boxesOptions } from "@/lib/catalog";
 import { useLang } from "@/lib/i18n";
 
 export const Route = createFileRoute("/")({
@@ -18,6 +20,7 @@ export const Route = createFileRoute("/")({
 
 function Index() {
   const { t, lang } = useLang();
+  const boxes = (useQuery(boxesOptions).data ?? []).filter((x) => x.active);
   const [a, b, c] = boxes;
   return (
     <>
@@ -58,7 +61,7 @@ function Index() {
           <Link to="/boxes" className="text-primary underline underline-offset-4">{t("see_all")}</Link>
         </div>
         <div className="grid sm:grid-cols-3 gap-6">
-          {boxes.slice(3).map((box) => (
+          {(boxes.length > 3 ? boxes.slice(3, 6) : boxes).map((box) => (
             <Link key={box.id} to="/order" search={{ box: box.id }} className="group">
               <img src={box.img} alt={box.name[lang]} className="rounded-2xl aspect-[4/5] object-cover w-full group-hover:opacity-90" />
               <p className="mt-3 font-display text-2xl">{box.name[lang]}</p>

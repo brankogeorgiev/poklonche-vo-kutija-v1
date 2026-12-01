@@ -1,7 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { OrderForm, ThankYou } from "@/components/OrderForm";
-import { boxes, formatPrice } from "@/lib/boxes";
+import { useQuery } from "@tanstack/react-query";
+import { formatPrice } from "@/lib/boxes";
+import { boxesOptions } from "@/lib/catalog";
 import { useLang } from "@/lib/i18n";
 
 export const Route = createFileRoute("/order")({
@@ -24,9 +26,11 @@ export const Route = createFileRoute("/order")({
 function Order() {
   const { t, lang } = useLang();
   const { box } = Route.useSearch();
-  const [boxId, setBoxId] = useState(box && boxes.some((b) => b.id === box) ? box : boxes[0]?.id ?? "box1");
+  const boxes = (useQuery(boxesOptions).data ?? []).filter((b) => b.active);
+  const [picked, setBoxId] = useState(box);
   const [done, setDone] = useState(false);
-  const selected = boxes.find((b) => b.id === boxId);
+  const selected = boxes.find((b) => b.id === picked) ?? boxes[0];
+  const boxId = selected?.id ?? "";
   if (done) return <ThankYou onReset={() => setDone(false)} />;
   const field = "w-full rounded-lg border border-input bg-card px-3 py-2";
   return (

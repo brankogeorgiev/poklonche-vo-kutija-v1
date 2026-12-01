@@ -14,6 +14,104 @@ export type Database = {
   }
   public: {
     Tables: {
+      builder_options: {
+        Row: {
+          id: string
+          name_en: string
+          name_mk: string
+          price: number
+          sort: number
+          step_id: string
+        }
+        Insert: {
+          id?: string
+          name_en?: string
+          name_mk?: string
+          price?: number
+          sort?: number
+          step_id: string
+        }
+        Update: {
+          id?: string
+          name_en?: string
+          name_mk?: string
+          price?: number
+          sort?: number
+          step_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "builder_options_step_id_fkey"
+            columns: ["step_id"]
+            isOneToOne: false
+            referencedRelation: "builder_steps"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      builder_steps: {
+        Row: {
+          id: string
+          multi: boolean
+          name_en: string
+          name_mk: string
+          sort: number
+        }
+        Insert: {
+          id?: string
+          multi?: boolean
+          name_en?: string
+          name_mk?: string
+          sort?: number
+        }
+        Update: {
+          id?: string
+          multi?: boolean
+          name_en?: string
+          name_mk?: string
+          sort?: number
+        }
+        Relationships: []
+      }
+      gift_boxes: {
+        Row: {
+          active: boolean
+          created_at: string
+          desc_en: string
+          desc_mk: string
+          id: string
+          image_url: string
+          name_en: string
+          name_mk: string
+          price: number
+          sort: number
+        }
+        Insert: {
+          active?: boolean
+          created_at?: string
+          desc_en?: string
+          desc_mk?: string
+          id?: string
+          image_url?: string
+          name_en?: string
+          name_mk?: string
+          price?: number
+          sort?: number
+        }
+        Update: {
+          active?: boolean
+          created_at?: string
+          desc_en?: string
+          desc_mk?: string
+          id?: string
+          image_url?: string
+          name_en?: string
+          name_mk?: string
+          price?: number
+          sort?: number
+        }
+        Relationships: []
+      }
       orders: {
         Row: {
           address: string
@@ -67,16 +165,43 @@ export type Database = {
       }
       shop_settings: {
         Row: {
+          email: string
           id: string
+          instagram_url: string
+          phone: string
           pickup_address: string
         }
         Insert: {
+          email?: string
           id?: string
+          instagram_url?: string
+          phone?: string
           pickup_address?: string
         }
         Update: {
+          email?: string
           id?: string
+          instagram_url?: string
+          phone?: string
           pickup_address?: string
+        }
+        Relationships: []
+      }
+      site_texts: {
+        Row: {
+          en: string
+          key: string
+          mk: string
+        }
+        Insert: {
+          en?: string
+          key: string
+          mk?: string
+        }
+        Update: {
+          en?: string
+          key?: string
+          mk?: string
         }
         Relationships: []
       }

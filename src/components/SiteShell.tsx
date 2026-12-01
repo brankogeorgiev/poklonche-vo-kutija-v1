@@ -3,9 +3,14 @@ import type { ReactNode } from "react";
 import logo from "@/assets/logo.png.asset.json";
 import { AuthButton } from "@/components/AuthButton";
 import { useLang } from "@/lib/i18n";
+import { useQuery } from "@tanstack/react-query";
+import { shopSettingsOptions } from "@/lib/catalog";
 
 export function SiteShell({ children }: { children: ReactNode }) {
   const { t, lang, setLang } = useLang();
+  const shop = useQuery(shopSettingsOptions).data;
+  const insta = shop?.instagram_url || "https://www.instagram.com/poklonche.vo.kutija/";
+  const handle = "@" + (insta.replace(/\/+$/, "").split("/").pop() || "poklonche.vo.kutija");
   const link = "text-sm tracking-wide text-foreground/80 hover:text-primary transition-colors";
   return (
     <div className="min-h-screen flex flex-col bg-background">
@@ -38,7 +43,8 @@ export function SiteShell({ children }: { children: ReactNode }) {
       <main className="flex-1">{children}</main>
       <footer className="border-t border-border/60 py-8 text-center text-sm text-muted-foreground">
         <p className="font-display text-xl text-primary">Поклонче</p>
-        <p>{t("footer")} · <a className="underline" href="https://www.instagram.com/poklonche.vo.kutija/" target="_blank" rel="noreferrer">@poklonche.vo.kutija</a></p>
+        <p>{t("footer")} · <a className="underline" href={insta} target="_blank" rel="noreferrer">{handle}</a></p>
+        {(shop?.phone || shop?.email) && <p className="mt-1">{[shop.phone, shop.email].filter(Boolean).join(" · ")}</p>}
       </footer>
     </div>
   );

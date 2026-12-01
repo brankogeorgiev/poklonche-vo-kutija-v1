@@ -1,9 +1,19 @@
+import { useQuery } from "@tanstack/react-query";
+import { siteTextsOptions } from "@/lib/catalog";
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 
 export type Lang = "mk" | "en";
 
-const dict = {
+export const dict = {
   mk: {
+    a_orders: "Нарачки", a_boxes: "Кутии", a_builder: "Направи своја", a_texts: "Текстови", a_settings: "Поставки",
+    a_add_box: "Додај кутија", a_name_mk: "Име (МК)", a_name_en: "Име (EN)", a_desc_mk: "Опис (МК)", a_desc_en: "Опис (EN)",
+    a_price: "Цена (ден.)", a_image: "Фотографија", a_upload: "Прикачи фотографија", a_visible: "Видлива на сајтот",
+    a_save: "Зачувај", a_delete: "Избриши", a_confirm_delete: "Дали сигурно сакате да избришете?", a_saved: "Зачувано.",
+    a_error: "Не може да се зачува. Обидете се повторно.", a_add_step: "Додај чекор", a_add_option: "Додај опција",
+    a_multi: "Може повеќе избори", a_sort: "Редослед", a_new: "Ново",
+    a_texts_hint: "Променете кој било текст на сајтот. Празно поле го враќа оригиналниот текст.", a_search: "Пребарај текст...",
+    a_instagram: "Instagram линк", a_phone: "Телефон", a_email: "Е-пошта", a_contact: "Контакт",
     pickup_pending: "Локацијата за подигнување ќе биде потврдена со нарачката.",
     settings_title: "Поставки", pickup_address: "Адреса за подигнување", settings_save: "Зачувај адреса",
     settings_saved: "Адресата е зачувана.", settings_error: "Адресата не може да се зачува или вчита. Обидете се повторно.",
@@ -35,6 +45,14 @@ const dict = {
     footer: "Рачно составени подароци",
   },
   en: {
+    a_orders: "Orders", a_boxes: "Boxes", a_builder: "Build your own", a_texts: "Texts", a_settings: "Settings",
+    a_add_box: "Add box", a_name_mk: "Name (MK)", a_name_en: "Name (EN)", a_desc_mk: "Description (MK)", a_desc_en: "Description (EN)",
+    a_price: "Price (MKD)", a_image: "Photo", a_upload: "Upload photo", a_visible: "Visible on the site",
+    a_save: "Save", a_delete: "Delete", a_confirm_delete: "Are you sure you want to delete this?", a_saved: "Saved.",
+    a_error: "Could not save. Please try again.", a_add_step: "Add step", a_add_option: "Add option",
+    a_multi: "Allow multiple choices", a_sort: "Order", a_new: "New",
+    a_texts_hint: "Change any text on the site. An empty field restores the original text.", a_search: "Search texts...",
+    a_instagram: "Instagram link", a_phone: "Phone", a_email: "Email", a_contact: "Contact",
     pickup_pending: "The pickup location will be confirmed with your order.",
     settings_title: "Settings", pickup_address: "Pickup address", settings_save: "Save address",
     settings_saved: "Address saved.", settings_error: "The address could not be saved or loaded. Please try again.",
@@ -79,6 +97,8 @@ export function LangProvider({ children }: { children: ReactNode }) {
     if (s === "en" || s === "mk") setLangState(s);
   }, []);
   const setLang = (l: Lang) => { setLangState(l); localStorage.setItem("lang", l); };
-  return <Ctx.Provider value={{ lang, setLang, t: (k) => dict[lang][k] }}>{children}</Ctx.Provider>;
+  const overrides = useQuery(siteTextsOptions).data;
+  const t = (k: Key) => overrides?.find((o) => o.key === k)?.[lang]?.trim() || dict[lang][k];
+  return <Ctx.Provider value={{ lang, setLang, t }}>{children}</Ctx.Provider>;
 }
 export const useLang = () => useContext(Ctx);
