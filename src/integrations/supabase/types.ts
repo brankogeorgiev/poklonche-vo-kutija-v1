@@ -23,6 +23,7 @@ export type Database = {
           sort: number
           step_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           name_en?: string
@@ -57,6 +58,7 @@ export type Database = {
           name_mk: string
           sort: number
         }
+        ComputedFields: never
         Insert: {
           id?: string
           multi?: boolean
@@ -86,6 +88,7 @@ export type Database = {
           price: number
           sort: number
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           created_at?: string
@@ -129,6 +132,7 @@ export type Database = {
           status: string
           total_price: number | null
         }
+        ComputedFields: never
         Insert: {
           address: string
           box_id: string
@@ -171,6 +175,7 @@ export type Database = {
           phone: string
           pickup_address: string
         }
+        ComputedFields: never
         Insert: {
           email?: string
           id?: string
@@ -193,6 +198,7 @@ export type Database = {
           key: string
           mk: string
         }
+        ComputedFields: never
         Insert: {
           en?: string
           key: string
@@ -211,6 +217,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
