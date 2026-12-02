@@ -5,7 +5,13 @@ import { supabase } from "@/integrations/supabase/client";
 import { useAuthSession } from "@/lib/auth-session";
 import { PickupSettings } from '@/components/PickupSettings';
 import { canEditPickupAddress } from '@/lib/order-validation';
-import { boxes } from "@/lib/boxes";
+import { useQuery } from "@tanstack/react-query";
+import { boxesOptions } from "@/lib/catalog";
+import { useLang } from "@/lib/i18n";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { AdminBoxes } from "@/components/admin/AdminBoxes";
+import { AdminBuilder } from "@/components/admin/AdminBuilder";
+import { AdminTexts } from "@/components/admin/AdminTexts";
 
 export const Route = createFileRoute("/admin")({
   head: () => ({
@@ -81,6 +87,8 @@ function Orders() {
     if (error) toast.error(error.message); else setRows((r) => r?.map((o) => (o.id === id ? { ...o, status } : o)) ?? null);
   }
   const { signOut } = useAuthSession();
+  const { t } = useLang();
+  const boxes = useQuery(boxesOptions).data ?? [];
   if (isAdmin === false) return (
     <section className="mx-auto max-w-md px-4 py-20 text-center">
       <p>Оваа сметка нема пристап до нарачките.</p>
@@ -93,7 +101,19 @@ function Orders() {
         <h1 className="text-4xl text-primary">Нарачки</h1>
         <button onClick={signOut} className="text-sm underline">Одјава</button>
       </div>
-      {isAdmin && <PickupSettings />}
+      {isAdmin && <Tabs defaultValue="orders">
+        <TabsList className="mb-6 flex h-auto flex-wrap">
+          <TabsTrigger value="orders">{t("a_orders")}</TabsTrigger>
+          <TabsTrigger value="boxes">{t("a_boxes")}</TabsTrigger>
+          <TabsTrigger value="builder">{t("a_builder")}</TabsTrigger>
+          <TabsTrigger value="texts">{t("a_texts")}</TabsTrigger>
+          <TabsTrigger value="settings">{t("a_settings")}</TabsTrigger>
+        </TabsList>
+        <TabsContent value="boxes"><AdminBoxes /></TabsContent>
+        <TabsContent value="builder"><AdminBuilder /></TabsContent>
+        <TabsContent value="texts"><AdminTexts /></TabsContent>
+        <TabsContent value="settings"><PickupSettings /></TabsContent>
+        <TabsContent value="orders">
       {rows === null ? <p>...</p> : rows.length === 0 ? <p className="text-muted-foreground">Сè уште нема нарачки.</p> : (
         <div className="space-y-4">
           {rows.map((o) => (
@@ -115,6 +135,8 @@ function Orders() {
           ))}
         </div>
       )}
+        </TabsContent>
+      </Tabs>}
     </section>
   );
 }
