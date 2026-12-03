@@ -28,7 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
-- Copy lives in src/lib/i18n.tsx dictionary (mk/en); gift boxes in src/lib/boxes.ts — single sources for text and catalog.
+- Default copy lives in src/lib/i18n.tsx (mk/en); admins override any key via the site_texts table, merged in LangProvider — keeps code defaults while letting the owner edit text.
+- Gift boxes, builder steps and builder options live in DB tables (gift_boxes, builder_steps, builder_options) read through src/lib/catalog.ts queries; admin-only writes via has_role — the owner manages the catalog without code changes.
+- Box photos upload to the private box-images bucket and are stored as long-lived signed URLs, because public buckets are blocked in this workspace.
 
 - Pickup settings use a singleton public shop_settings row with admin-only updates; checkout and admin share its query so changes reach both order flows.
 - Shared OrderForm handles predefined and custom orders; orderFieldsSchema and database validation enforce pickup/delivery requirements.

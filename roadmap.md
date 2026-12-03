@@ -3,3 +3,4 @@
 - [x] Add administrator settings for the pickup address and display it during pickup checkout.
 - [x] Test saved orders, settings access, and desktop/mobile layouts.
 - [x] Add a header sign-in / account menu with sign-out that reflects the live session.
+- [x] Admin can manage boxes, builder steps/options, site texts and shop settings.
