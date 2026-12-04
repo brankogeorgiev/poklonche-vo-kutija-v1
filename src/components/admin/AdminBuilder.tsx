@@ -17,6 +17,7 @@ export function AdminBuilder() {
   const save = useAdminSave();
   const steps = useQuery(builderOptions).data ?? [];
   return <div className="space-y-6">
+    <p className="max-w-3xl text-sm text-muted-foreground">{t("a_options_hint")}</p>
     {steps.map((s) => <StepEditor key={s.id} step={s} />)}
     <Button onClick={() => save(KEY, () => supabase.from("builder_steps").insert({ name_mk: t("a_new"), name_en: "New", sort: steps.length + 1 }))}><Plus />{t("a_add_step")}</Button>
   </div>;

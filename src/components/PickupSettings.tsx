@@ -22,7 +22,7 @@ export function PickupSettings() {
     if (!result.success) { setError(true); return; }
     const s = (k: string) => String(f.get(k) ?? '').trim().slice(0, 300);
     setBusy(true);
-    const response = await supabase.from('shop_settings').update({ pickup_address: result.data, instagram_url: s('instagram_url'), phone: s('phone'), email: s('email') }).eq('id', 'shop').select('pickup_address').single();
+    const response = await supabase.from('shop_settings').update({ pickup_address: result.data, instagram_url: s('instagram_url'), phone: s('phone'), email: s('email'), delivery_date_enabled: f.get('delivery_date_enabled') === 'on' }).eq('id', 'shop').select('pickup_address').single();
     setBusy(false);
     if (response.error) { setError(true); return; }
     qc.setQueryData(pickupSettingsOptions.queryKey, response.data.pickup_address);
@@ -38,6 +38,7 @@ export function PickupSettings() {
       <label className="block"><span className="text-sm">{t('a_instagram')}</span><input defaultValue={d.instagram_url} name="instagram_url" type="url" className={field} /></label>
       <label className="block"><span className="text-sm">{t('a_phone')}</span><input defaultValue={d.phone} name="phone" className={field} /></label>
       <label className="block"><span className="text-sm">{t('a_email')}</span><input defaultValue={d.email} name="email" type="email" className={field} /></label>
+      <label className="flex items-center gap-2 rounded-lg bg-secondary px-3 py-3 text-sm"><input defaultChecked={d.delivery_date_enabled} name="delivery_date_enabled" type="checkbox" className="size-4 accent-primary" />{t('a_delivery_date_enabled')}</label>
       <Button type="submit" disabled={busy}><Save />{busy ? t('sending') : t('a_save')}</Button>
       {saved && <p role="status" className="text-sm text-primary">{t('a_saved')}</p>}
       {error && <p role="alert">{t('a_error')}</p>}

@@ -41,7 +41,7 @@ export const siteTextsOptions = queryOptions({
 export const shopSettingsOptions = queryOptions({
   queryKey: ["shop-settings"],
   queryFn: async () => {
-    const { data, error } = await supabase.from("shop_settings").select("pickup_address, instagram_url, phone, email").eq("id", "shop").single();
+    const { data, error } = await supabase.from("shop_settings").select("pickup_address, instagram_url, phone, email, delivery_date_enabled").eq("id", "shop").single();
     if (error) throw error;
     return data;
   },

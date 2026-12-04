@@ -172,6 +172,7 @@ export type Database = {
       }
       shop_settings: {
         Row: {
+          delivery_date_enabled: boolean
           email: string
           id: string
           instagram_url: string
@@ -180,6 +181,7 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          delivery_date_enabled?: boolean
           email?: string
           id?: string
           instagram_url?: string
@@ -187,6 +189,7 @@ export type Database = {
           pickup_address?: string
         }
         Update: {
+          delivery_date_enabled?: boolean
           email?: string
           id?: string
           instagram_url?: string

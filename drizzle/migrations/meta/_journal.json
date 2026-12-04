@@ -36,6 +36,13 @@
       "when": 1796378217653,
       "tag": "0004_add_builder_option_image",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1796378465018,
+      "tag": "0005_add_delivery_date_visibility_setting",
+      "breakpoints": true
     }
   ]
 }

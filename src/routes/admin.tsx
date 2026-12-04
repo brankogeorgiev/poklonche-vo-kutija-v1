@@ -12,6 +12,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { AdminBoxes } from "@/components/admin/AdminBoxes";
 import { AdminBuilder } from "@/components/admin/AdminBuilder";
 import { AdminTexts } from "@/components/admin/AdminTexts";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
 export const Route = createFileRoute("/admin")({
   head: () => ({
@@ -30,7 +31,7 @@ export const Route = createFileRoute("/admin")({
 
 type OrderRow = { id: string; box_id: string; customer_name: string; phone: string; email: string | null; address: string; delivery_date: string | null; gift_message: string | null; notes: string | null; status: string; created_at: string; fulfillment: string; total_price: number | null; custom_details: unknown };
 const statuses = ["new", "in_progress", "delivered"] as const;
-const statusLabel: Record<string, string> = { new: "Нова", in_progress: "Во изработка", delivered: "Доставена" };
+const statusDots: Record<string, string> = { new: "bg-accent", in_progress: "bg-secondary-foreground", delivered: "bg-primary" };
 
 function Admin() {
   const { session, ready } = useAuthSession();
@@ -88,6 +89,7 @@ function Orders() {
   }
   const { signOut } = useAuthSession();
   const { t } = useLang();
+  const statusLabel: Record<string, string> = { new: t("status_new"), in_progress: t("status_in_progress"), delivered: t("status_delivered") };
   const boxes = useQuery(boxesOptions).data ?? [];
   if (isAdmin === false) return (
     <section className="mx-auto max-w-md px-4 py-20 text-center">
@@ -128,9 +130,14 @@ function Orders() {
                 {o.notes && <p className="text-muted-foreground">{o.notes}</p>}
                 <p className="text-xs text-muted-foreground">{new Date(o.created_at).toLocaleString("mk-MK")}</p>
               </div>
-              <select value={o.status} onChange={(e) => setStatus(o.id, e.target.value)} className="h-10 rounded-lg border border-input bg-background px-3">
-                {statuses.map((s) => <option key={s} value={s}>{statusLabel[s]}</option>)}
-              </select>
+              <Select value={o.status} onValueChange={(status) => setStatus(o.id, status)}>
+                <SelectTrigger aria-label={t("a_order_status")} className="h-11 w-full min-w-44 rounded-xl border-primary/25 bg-card px-4 shadow-sm transition hover:border-primary/50 focus:ring-2 md:w-auto">
+                  <span className="flex items-center gap-2"><span className={`size-2 rounded-full ${statusDots[o.status] ?? "bg-muted-foreground"}`} /><SelectValue /></span>
+                </SelectTrigger>
+                <SelectContent className="rounded-xl border-primary/20 p-1.5 shadow-glow">
+                  {statuses.map((s) => <SelectItem key={s} value={s} className="cursor-pointer rounded-lg py-2.5 pl-3 focus:bg-secondary focus:text-secondary-foreground"><span className="flex items-center gap-2"><span className={`size-2 rounded-full ${statusDots[s]}`} />{statusLabel[s]}</span></SelectItem>)}
+                </SelectContent>
+              </Select>
             </div>
           ))}
         </div>

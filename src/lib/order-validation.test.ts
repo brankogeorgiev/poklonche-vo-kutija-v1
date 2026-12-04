@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
-import { orderFieldsSchema, pickupAddressSchema, canEditPickupAddress } from './order-validation';
-const fields = { customer_name: 'Gift customer', phone: '070123456', email: '', delivery_date: '', gift_message: '', notes: '' };
+import { orderFieldsSchema, pickupAddressSchema, canEditPickupAddress, formatPhoneNumber, emailsMatch } from './order-validation';
+const fields = { customer_name: 'Gift customer', phone: '070123456', email: 'customer@example.com', delivery_date: '', gift_message: '', notes: '' };
 describe('pickup and delivery', () => {
   it('allows pickup without a customer delivery address', () => {
     expect(orderFieldsSchema.safeParse({ ...fields, fulfillment: 'pickup', address: '' }).success).toBe(true);
@@ -17,5 +17,17 @@ describe('pickup and delivery', () => {
   it('accepts an administrator configured pickup address', () => {
     expect(pickupAddressSchema.parse('  Example Street 10  ')).toBe('Example Street 10');
     expect(pickupAddressSchema.safeParse('a'.repeat(301)).success).toBe(false);
+  });
+  it('adds a space after every three phone digits', () => {
+    expect(formatPhoneNumber('070123456')).toBe('070 123 456');
+    expect(formatPhoneNumber('+38970123456')).toBe('+389 701 234 56');
+  });
+  it('requires a customer email address', () => {
+    expect(orderFieldsSchema.safeParse({ ...fields, fulfillment: 'pickup', address: '', email: '' }).success).toBe(false);
+  });
+  it('requires guest email confirmation to match, ignoring letter case', () => {
+    expect(emailsMatch('Customer@Example.com', 'customer@example.com')).toBe(true);
+    expect(emailsMatch('customer@example.com', 'other@example.com')).toBe(false);
+    expect(emailsMatch('', '')).toBe(false);
   });
 });

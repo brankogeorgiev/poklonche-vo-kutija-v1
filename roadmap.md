@@ -6,3 +6,5 @@
 - [x] Admin can manage boxes, builder steps/options, site texts and shop settings.
 - [x] Add a designed "see all boxes" button below the featured boxes on the home page.
 - [x] Admins can attach an example image to each build-your-own option.
+- [ ] Clarify flexible drink choices, group phone digits in threes, and add an admin delivery-date visibility toggle.
+- [ ] Send an order confirmation email, require guests to confirm their email address, and polish the admin order-status dropdown.
