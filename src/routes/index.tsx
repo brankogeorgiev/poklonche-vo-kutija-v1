@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
+import { ArrowRight } from "lucide-react";
 import { formatPrice } from "@/lib/boxes";
 import { boxesOptions } from "@/lib/catalog";
 import { useLang } from "@/lib/i18n";
@@ -56,10 +57,7 @@ function Index() {
       </section>
 
       <section className="mx-auto max-w-6xl px-4 py-14">
-        <div className="flex items-end justify-between mb-8">
-          <h2 className="text-4xl text-primary">{t("featured")}</h2>
-          <Link to="/boxes" className="text-primary underline underline-offset-4">{t("see_all")}</Link>
-        </div>
+        <h2 className="text-4xl text-primary mb-8">{t("featured")}</h2>
         <div className="grid sm:grid-cols-3 gap-6">
           {(boxes.length > 3 ? boxes.slice(3, 6) : boxes).map((box) => (
             <Link key={box.id} to="/order" search={{ box: box.id }} className="group">
@@ -68,6 +66,16 @@ function Index() {
               <p className="text-muted-foreground">{formatPrice(box.price)}</p>
             </Link>
           ))}
+        </div>
+
+        <div className="mt-12 flex justify-center">
+          <Link
+            to="/boxes"
+            className="group inline-flex items-center gap-3 rounded-full bg-brand-gradient px-9 py-4 text-base font-medium tracking-[0.06em] text-primary-foreground shadow-glow transition duration-300 hover:-translate-y-0.5 hover:shadow-glow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+          >
+            {t("see_all")}
+            <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
+          </Link>
         </div>
       </section>
     </>
