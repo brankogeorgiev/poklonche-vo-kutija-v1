@@ -1,0 +1,1 @@
+ALTER TABLE public.builder_options ADD COLUMN IF NOT EXISTS image_url text NOT NULL DEFAULT ''::text;

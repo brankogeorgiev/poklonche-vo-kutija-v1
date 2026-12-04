@@ -8,7 +8,7 @@ export const dict = {
   mk: {
     a_orders: "Нарачки", a_boxes: "Кутии", a_builder: "Направи своја", a_texts: "Текстови", a_settings: "Поставки",
     a_add_box: "Додај кутија", a_name_mk: "Име (МК)", a_name_en: "Име (EN)", a_desc_mk: "Опис (МК)", a_desc_en: "Опис (EN)",
-    a_price: "Цена (ден.)", a_image: "Фотографија", a_upload: "Прикачи фотографија", a_visible: "Видлива на сајтот",
+    a_price: "Цена (ден.)", a_image: "Фотографија", a_upload: "Прикачи фотографија", a_remove_image: "Премахни фотографија", a_visible: "Видлива на сајтот",
     a_save: "Зачувај", a_delete: "Избриши", a_confirm_delete: "Дали сигурно сакате да избришете?", a_saved: "Зачувано.",
     a_error: "Не може да се зачува. Обидете се повторно.", a_add_step: "Додај чекор", a_add_option: "Додај опција",
     a_multi: "Може повеќе избори", a_sort: "Редослед", a_new: "Ново",
@@ -47,7 +47,7 @@ export const dict = {
   en: {
     a_orders: "Orders", a_boxes: "Boxes", a_builder: "Build your own", a_texts: "Texts", a_settings: "Settings",
     a_add_box: "Add box", a_name_mk: "Name (MK)", a_name_en: "Name (EN)", a_desc_mk: "Description (MK)", a_desc_en: "Description (EN)",
-    a_price: "Price (MKD)", a_image: "Photo", a_upload: "Upload photo", a_visible: "Visible on the site",
+    a_price: "Price (MKD)", a_image: "Photo", a_upload: "Upload photo", a_remove_image: "Remove photo", a_visible: "Visible on the site",
     a_save: "Save", a_delete: "Delete", a_confirm_delete: "Are you sure you want to delete this?", a_saved: "Saved.",
     a_error: "Could not save. Please try again.", a_add_step: "Add step", a_add_option: "Add option",
     a_multi: "Allow multiple choices", a_sort: "Order", a_new: "New",

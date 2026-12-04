@@ -17,6 +17,7 @@ export type Database = {
       builder_options: {
         Row: {
           id: string
+          image_url: string
           name_en: string
           name_mk: string
           price: number
@@ -26,6 +27,7 @@ export type Database = {
         ComputedFields: never
         Insert: {
           id?: string
+          image_url?: string
           name_en?: string
           name_mk?: string
           price?: number
@@ -34,6 +36,7 @@ export type Database = {
         }
         Update: {
           id?: string
+          image_url?: string
           name_en?: string
           name_mk?: string
           price?: number

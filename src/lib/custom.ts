@@ -1,5 +1,5 @@
 // Custom gift box builder logic. Steps and options are managed by admins in the database.
-export type Opt = { id: string; price: number; sort: number; mk: string; en: string };
+export type Opt = { id: string; price: number; sort: number; mk: string; en: string; img?: string };
 export type Step = { id: string; multi: boolean; sort: number; mk: string; en: string; options: Opt[] };
 
 export type Selection = Record<string, string[]>;

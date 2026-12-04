@@ -60,9 +60,12 @@ function Custom() {
                 {step.options.map((o) => {
                   const on = (sel[step.id] ?? []).includes(o.id);
                   return (
-                    <button key={o.id} onClick={() => toggle(o.id)} className={`rounded-xl border p-4 text-left transition ${on ? "border-primary bg-secondary" : "border-border bg-card hover:border-accent"}`}>
-                      <p className="font-medium">{o[lang]}</p>
-                      <p className="text-sm text-muted-foreground">{o.price ? `+ ${formatPrice(o.price)}` : "—"}</p>
+                    <button key={o.id} onClick={() => toggle(o.id)} className={`flex items-center gap-3 rounded-xl border p-3 text-left transition ${on ? "border-primary bg-secondary" : "border-border bg-card hover:border-accent"}`}>
+                      <span className="min-w-0">
+                        <p className="font-medium">{o[lang]}</p>
+                        <p className="text-sm text-muted-foreground">{o.price ? `+ ${formatPrice(o.price)}` : "—"}</p>
+                      </span>
+                      {o.img && <img src={o.img} alt="" className="ml-auto size-16 shrink-0 rounded-lg object-cover" />}
                     </button>
                   );
                 })}

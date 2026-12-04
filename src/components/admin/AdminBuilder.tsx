@@ -1,9 +1,10 @@
 import { useQuery } from "@tanstack/react-query";
-import type { FormEvent } from "react";
-import { Plus, Save, Trash2 } from "lucide-react";
+import { useState, type FormEvent } from "react";
+import { Plus, Save, Trash2, Upload } from "lucide-react";
+import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
-import { builderOptions } from "@/lib/catalog";
+import { builderOptions, uploadBoxImage } from "@/lib/catalog";
 import type { Opt, Step } from "@/lib/custom";
 import { useLang } from "@/lib/i18n";
 import { field, useAdminSave } from "./useAdminSave";
@@ -50,12 +51,29 @@ function StepEditor({ step }: { step: Step }) {
 function OptionEditor({ opt }: { opt: Opt }) {
   const { t } = useLang();
   const save = useAdminSave();
+  const [img, setImg] = useState(opt.img ?? "");
+  const [busy, setBusy] = useState(false);
+  async function upload(file: File | undefined) {
+    if (!file) return;
+    setBusy(true);
+    try { setImg(await uploadBoxImage(file)); } catch { toast.error(t("a_error")); }
+    setBusy(false);
+  }
   async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const f = new FormData(e.currentTarget);
-    await save(KEY, () => supabase.from("builder_options").update({ name_mk: String(f.get("name_mk")).trim(), name_en: String(f.get("name_en")).trim(), price: Math.max(0, num(f.get("price"))), sort: num(f.get("sort")) }).eq("id", opt.id));
+    await save(KEY, () => supabase.from("builder_options").update({ name_mk: String(f.get("name_mk")).trim(), name_en: String(f.get("name_en")).trim(), price: Math.max(0, num(f.get("price"))), sort: num(f.get("sort")), image_url: img }).eq("id", opt.id));
   }
   return <form onSubmit={submit} className="grid gap-2 sm:grid-cols-[1fr_1fr_110px_80px_auto] items-end">
+    <div className="flex items-center gap-3 sm:col-span-full">
+      {img ? <img src={img} alt="" className="size-16 shrink-0 rounded-lg object-cover" /> : <div className="size-16 shrink-0 rounded-lg bg-muted" />}
+      <label className="flex cursor-pointer items-center gap-1 rounded-full border border-primary px-3 py-1 text-xs text-primary">
+        <Upload className="size-3" />{t("a_upload")}
+        <input type="file" accept="image/*" className="sr-only" onChange={(e) => upload(e.target.files?.[0])} />
+      </label>
+      {img && <button type="button" onClick={() => setImg("")} className="text-xs text-muted-foreground underline underline-offset-2">{t("a_remove_image")}</button>}
+      {busy && <span className="text-xs text-muted-foreground">{t("sending")}</span>}
+    </div>
     <label className="text-xs">{t("a_name_mk")}<input name="name_mk" defaultValue={opt.mk} required className={field} /></label>
     <label className="text-xs">{t("a_name_en")}<input name="name_en" defaultValue={opt.en} className={field} /></label>
     <label className="text-xs">{t("a_price")}<input name="price" type="number" min={0} defaultValue={opt.price} className={field} /></label>

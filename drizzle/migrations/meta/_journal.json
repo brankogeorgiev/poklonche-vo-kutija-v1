@@ -29,6 +29,13 @@
       "when": 1796113892932,
       "tag": "0003_admin_catalog_and_texts",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796378217653,
+      "tag": "0004_add_builder_option_image",
+      "breakpoints": true
     }
   ]
 }

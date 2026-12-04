@@ -25,7 +25,7 @@ export const builderOptions = queryOptions({
     if (s.error) throw s.error;
     if (o.error) throw o.error;
     return s.data.map((st) => ({ id: st.id, multi: st.multi, sort: st.sort, mk: st.name_mk, en: st.name_en,
-      options: o.data.filter((x) => x.step_id === st.id).map((x) => ({ id: x.id, price: x.price, sort: x.sort, mk: x.name_mk, en: x.name_en })) }));
+      options: o.data.filter((x) => x.step_id === st.id).map((x) => ({ id: x.id, price: x.price, sort: x.sort, mk: x.name_mk, en: x.name_en, img: x.image_url })) }));
   },
 });
 
