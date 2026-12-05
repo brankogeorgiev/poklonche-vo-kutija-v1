@@ -8,4 +8,4 @@
 - [x] Admins can attach an example image to each build-your-own option.
 - [x] Clarify flexible drink choices, group phone digits in threes, and add an admin delivery-date visibility toggle.
 - [x] Require guests to confirm their email address and polish the admin order-status dropdown.
-- [ ] Send order confirmation emails — waiting for the owner to set up a verified sender domain.
+- [ ] Send customer order confirmations and admin order-notification emails — waiting for the owner to set up a verified sender domain.
