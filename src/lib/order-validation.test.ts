@@ -25,6 +25,11 @@ describe('pickup and delivery', () => {
   it('requires a customer email address', () => {
     expect(orderFieldsSchema.safeParse({ ...fields, fulfillment: 'pickup', address: '', email: '' }).success).toBe(false);
   });
+  it('allows an order when the admin has hidden the date calendar', () => {
+    const withoutDate: Record<string, string> = { ...fields };
+    delete withoutDate["delivery_date"];
+    expect(orderFieldsSchema.safeParse({ ...withoutDate, fulfillment: 'pickup', address: '' }).success).toBe(true);
+  });
   it('requires guest email confirmation to match, ignoring letter case', () => {
     expect(emailsMatch('Customer@Example.com', 'customer@example.com')).toBe(true);
     expect(emailsMatch('customer@example.com', 'other@example.com')).toBe(false);

@@ -25,10 +25,10 @@ export function OrderForm({ boxId, totalPrice, customDetails, hideMessage, giftM
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const fd = Object.fromEntries(new FormData(e.currentTarget));
-    const parsed = orderFieldsSchema.safeParse({ address: "", gift_message: giftMessage ?? "", ...fd, fulfillment });
+    const parsed = orderFieldsSchema.safeParse({ address: "", delivery_date: "", gift_message: giftMessage ?? "", ...fd, fulfillment });
     if (!parsed.success || (fulfillment === "delivery" && parsed.data.address.length < 4)) { toast.error(t("err")); return; }
     const d = parsed.data;
-    if (!session && !emailsMatch(d.email, String(fd.confirm_email ?? ""))) { toast.error(t("err_email_mismatch")); return; }
+    if (!session && !emailsMatch(d.email, String(fd["confirm_email"] ?? ""))) { toast.error(t("err_email_mismatch")); return; }
     setBusy(true);
     const { error } = await supabase.from("orders").insert({
       box_id: boxId, customer_name: d.customer_name, phone: d.phone, email: d.email || null,
