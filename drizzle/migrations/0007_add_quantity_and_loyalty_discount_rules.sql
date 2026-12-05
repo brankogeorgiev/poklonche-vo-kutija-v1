@@ -1,0 +1,12 @@
+ALTER TABLE public.orders ADD COLUMN quantity integer NOT NULL DEFAULT 1;
+ALTER TABLE public.orders ADD CONSTRAINT orders_quantity_positive CHECK (quantity > 0 AND quantity < 101);
+ALTER TABLE public.shop_settings ADD COLUMN quantity_discount_enabled boolean NOT NULL DEFAULT false;
+ALTER TABLE public.shop_settings ADD COLUMN quantity_discount_every integer NOT NULL DEFAULT 3;
+ALTER TABLE public.shop_settings ADD COLUMN quantity_discount_percent integer NOT NULL DEFAULT 20;
+ALTER TABLE public.shop_settings ADD COLUMN loyalty_discount_enabled boolean NOT NULL DEFAULT false;
+ALTER TABLE public.shop_settings ADD COLUMN loyalty_discount_every integer NOT NULL DEFAULT 3;
+ALTER TABLE public.shop_settings ADD COLUMN loyalty_discount_percent integer NOT NULL DEFAULT 20;
+ALTER TABLE public.shop_settings ADD CONSTRAINT shop_settings_quantity_every_valid CHECK (quantity_discount_every > 1 AND quantity_discount_every < 101);
+ALTER TABLE public.shop_settings ADD CONSTRAINT shop_settings_quantity_percent_valid CHECK (quantity_discount_percent > -1 AND quantity_discount_percent < 101);
+ALTER TABLE public.shop_settings ADD CONSTRAINT shop_settings_loyalty_every_valid CHECK (loyalty_discount_every > 1 AND loyalty_discount_every < 101);
+ALTER TABLE public.shop_settings ADD CONSTRAINT shop_settings_loyalty_percent_valid CHECK (loyalty_discount_percent > -1 AND loyalty_discount_percent < 101);

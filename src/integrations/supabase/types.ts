@@ -84,6 +84,7 @@ export type Database = {
           created_at: string
           desc_en: string
           desc_mk: string
+          discount_percent: number
           id: string
           image_url: string
           name_en: string
@@ -97,6 +98,7 @@ export type Database = {
           created_at?: string
           desc_en?: string
           desc_mk?: string
+          discount_percent?: number
           id?: string
           image_url?: string
           name_en?: string
@@ -109,6 +111,7 @@ export type Database = {
           created_at?: string
           desc_en?: string
           desc_mk?: string
+          discount_percent?: number
           id?: string
           image_url?: string
           name_en?: string
@@ -126,14 +129,18 @@ export type Database = {
           custom_details: Json | null
           customer_name: string
           delivery_date: string | null
+          discount_amount: number
+          discount_percent: number
           email: string | null
           fulfillment: string
           gift_message: string | null
           id: string
           notes: string | null
           phone: string
+          quantity: number
           status: string
           total_price: number | null
+          user_id: string | null
         }
         ComputedFields: never
         Insert: {
@@ -143,14 +150,18 @@ export type Database = {
           custom_details?: Json | null
           customer_name: string
           delivery_date?: string | null
+          discount_amount?: number
+          discount_percent?: number
           email?: string | null
           fulfillment?: string
           gift_message?: string | null
           id?: string
           notes?: string | null
           phone: string
+          quantity?: number
           status?: string
           total_price?: number | null
+          user_id?: string | null
         }
         Update: {
           address?: string
@@ -159,42 +170,67 @@ export type Database = {
           custom_details?: Json | null
           customer_name?: string
           delivery_date?: string | null
+          discount_amount?: number
+          discount_percent?: number
           email?: string | null
           fulfillment?: string
           gift_message?: string | null
           id?: string
           notes?: string | null
           phone?: string
+          quantity?: number
           status?: string
           total_price?: number | null
+          user_id?: string | null
         }
         Relationships: []
       }
       shop_settings: {
         Row: {
+          custom_discount_percent: number
           delivery_date_enabled: boolean
           email: string
           id: string
           instagram_url: string
+          loyalty_discount_enabled: boolean
+          loyalty_discount_every: number
+          loyalty_discount_percent: number
           phone: string
           pickup_address: string
+          quantity_discount_enabled: boolean
+          quantity_discount_every: number
+          quantity_discount_percent: number
         }
         ComputedFields: never
         Insert: {
+          custom_discount_percent?: number
           delivery_date_enabled?: boolean
           email?: string
           id?: string
           instagram_url?: string
+          loyalty_discount_enabled?: boolean
+          loyalty_discount_every?: number
+          loyalty_discount_percent?: number
           phone?: string
           pickup_address?: string
+          quantity_discount_enabled?: boolean
+          quantity_discount_every?: number
+          quantity_discount_percent?: number
         }
         Update: {
+          custom_discount_percent?: number
           delivery_date_enabled?: boolean
           email?: string
           id?: string
           instagram_url?: string
+          loyalty_discount_enabled?: boolean
+          loyalty_discount_every?: number
+          loyalty_discount_percent?: number
           phone?: string
           pickup_address?: string
+          quantity_discount_enabled?: boolean
+          quantity_discount_every?: number
+          quantity_discount_percent?: number
         }
         Relationships: []
       }

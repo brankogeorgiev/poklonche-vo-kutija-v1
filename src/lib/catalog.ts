@@ -3,8 +3,8 @@ import { supabase } from "@/integrations/supabase/client";
 import type { Box } from "@/lib/boxes";
 import type { Step } from "@/lib/custom";
 
-export type BoxRow = { id: string; name_mk: string; name_en: string; desc_mk: string; desc_en: string; price: number; image_url: string; sort: number; active: boolean };
-export const toBox = (r: BoxRow): Box => ({ id: r.id, img: r.image_url, price: r.price, active: r.active, sort: r.sort, name: { mk: r.name_mk, en: r.name_en }, desc: { mk: r.desc_mk, en: r.desc_en } });
+export type BoxRow = { id: string; name_mk: string; name_en: string; desc_mk: string; desc_en: string; price: number; discount_percent: number; image_url: string; sort: number; active: boolean };
+export const toBox = (r: BoxRow): Box => ({ id: r.id, img: r.image_url, price: r.price, discountPercent: r.discount_percent, active: r.active, sort: r.sort, name: { mk: r.name_mk, en: r.name_en }, desc: { mk: r.desc_mk, en: r.desc_en } });
 
 export const boxesOptions = queryOptions({
   queryKey: ["gift-boxes"],
@@ -41,7 +41,7 @@ export const siteTextsOptions = queryOptions({
 export const shopSettingsOptions = queryOptions({
   queryKey: ["shop-settings"],
   queryFn: async () => {
-    const { data, error } = await supabase.from("shop_settings").select("pickup_address, instagram_url, phone, email, delivery_date_enabled").eq("id", "shop").single();
+        const { data, error } = await supabase.from("shop_settings").select("pickup_address, instagram_url, phone, email, delivery_date_enabled, custom_discount_percent, quantity_discount_enabled, quantity_discount_every, quantity_discount_percent, loyalty_discount_enabled, loyalty_discount_every, loyalty_discount_percent").eq("id", "shop").single();
     if (error) throw error;
     return data;
   },

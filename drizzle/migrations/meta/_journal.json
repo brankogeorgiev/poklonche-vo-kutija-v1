@@ -43,6 +43,20 @@
       "when": 1796378465018,
       "tag": "0005_add_delivery_date_visibility_setting",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1796470642944,
+      "tag": "0006_add_customer_history_and_discounts",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1796470705019,
+      "tag": "0007_add_quantity_and_loyalty_discount_rules",
+      "breakpoints": true
     }
   ]
 }

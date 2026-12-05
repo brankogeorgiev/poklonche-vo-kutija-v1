@@ -43,6 +43,7 @@ function BoxEditor({ box }: { box: Box }) {
     await save(KEY, () => supabase.from("gift_boxes").update({
       name_mk: s("name_mk"), name_en: s("name_en"), desc_mk: s("desc_mk"), desc_en: s("desc_en"),
       price: Math.max(0, Math.round(Number(s("price")) || 0)), sort: Math.round(Number(s("sort")) || 0),
+      discount_percent: Math.min(100, Math.max(0, Math.round(Number(s("discount_percent")) || 0))),
       active: f.get("active") === "on", image_url: img,
     }).eq("id", box.id));
     setBusy(false);
@@ -65,6 +66,7 @@ function BoxEditor({ box }: { box: Box }) {
       <label className="text-xs">{t("a_desc_mk")}<textarea name="desc_mk" defaultValue={box.desc.mk} rows={2} className={field} /></label>
       <label className="text-xs">{t("a_desc_en")}<textarea name="desc_en" defaultValue={box.desc.en} rows={2} className={field} /></label>
       <label className="text-xs">{t("a_price")}<input name="price" type="number" min={0} defaultValue={box.price} className={field} /></label>
+      <label className="text-xs">{t("a_discount_percent")}<input name="discount_percent" type="number" min={0} max={100} defaultValue={box.discountPercent} className={field} /></label>
       <label className="text-xs">{t("a_sort")}<input name="sort" type="number" defaultValue={box.sort} className={field} /></label>
       <label className="flex items-center gap-2 text-sm"><input name="active" type="checkbox" defaultChecked={box.active} />{t("a_visible")}</label>
       <div className="flex justify-end gap-2 sm:col-span-2">

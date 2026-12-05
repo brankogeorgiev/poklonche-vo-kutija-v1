@@ -9,3 +9,6 @@
 - [x] Clarify flexible drink choices, group phone digits in threes, and add an admin delivery-date visibility toggle.
 - [x] Require guests to confirm their email address and polish the admin order-status dropdown.
 - [ ] Send customer order confirmations and admin order-notification emails — waiting for the owner to set up a verified sender domain.
+- [ ] Add customer accounts with a private order-history page.
+- [ ] Add admin-managed box and custom-box discounts.
+- [ ] Add admin-configurable discounts for every Nth box in one order and every Nth customer order.
