@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import logo from "@/assets/logo.png.asset.json";
 import { AuthButton } from "@/components/AuthButton";
+import { AdminNavButton } from "@/components/AdminNavButton";
 import { useLang } from "@/lib/i18n";
 import { useQuery } from "@tanstack/react-query";
 import { shopSettingsOptions } from "@/lib/catalog";
@@ -30,6 +31,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
               ))}
             </div>
             <Link to="/order" search={{ box: undefined }} className="rounded-full bg-primary px-4 py-2 text-sm text-primary-foreground hover:bg-primary/90">{t("nav_order")}</Link>
+            <AdminNavButton />
             <AuthButton />
           </div>
         </div>
