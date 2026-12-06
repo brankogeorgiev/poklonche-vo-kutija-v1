@@ -34,3 +34,4 @@ use the editor.
 
 - Pickup settings use a singleton public shop_settings row with admin-only updates; checkout and admin share its query so changes reach both order flows.
 - Shared OrderForm handles predefined and custom orders; orderFieldsSchema and database validation enforce pickup/delivery requirements.
+- Customer history is scoped by orders.user_id with own-order RLS; all discount totals are calculated by src/lib/discounts.ts so checkout, stored orders and tests use the same rules.

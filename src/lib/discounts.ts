@@ -18,8 +18,8 @@ export function calculateOrderPrice(input: {
   basePrice: number;
   baseDiscountPercent?: number;
   quantity: number;
-  quantityRule?: DiscountRule;
-  loyaltyRule?: DiscountRule;
+  quantityRule?: DiscountRule | undefined;
+  loyaltyRule?: DiscountRule | undefined;
   previousOrderCount?: number | null;
 }) {
   const quantity = Math.min(100, Math.max(1, Math.round(input.quantity) || 1));

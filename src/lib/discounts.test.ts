@@ -15,7 +15,7 @@ describe('administrator discounts', () => {
     expect(result.total).toBe(5040);
   });
   it('discounts every third order for a signed-in customer', () => {
-    const result = calculateOrderPrice({ basePrice: 1800, quantity: 1, previousOrderCount: 2, loyaltyRule: { enabled, every: 3, percent: 20 } });
+    const result = calculateOrderPrice({ basePrice: 1800, quantity: 1, previousOrderCount: 2, loyaltyRule: { enabled: true, every: 3, percent: 20 } });
     expect(result.loyaltyEligible).toBe(true);
     expect(result.total).toBe(1440);
   });

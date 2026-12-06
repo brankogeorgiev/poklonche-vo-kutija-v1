@@ -24,7 +24,7 @@ export function AuthButton() {
   if (!session) {
     return (
       <Link
-        to="/admin"
+        to="/account"
         className="flex items-center gap-1.5 rounded-full border border-border px-2.5 py-1.5 text-sm text-foreground/80 transition-colors hover:border-primary hover:text-primary sm:px-3"
       >
         <LogIn className="size-4" />
@@ -54,10 +54,13 @@ export function AuthButton() {
             </Link>
           </DropdownMenuItem>
         )}
+        <DropdownMenuItem asChild>
+          <Link to="/account" className="flex items-center gap-2"><User className="size-4" />{t("account")}</Link>
+        </DropdownMenuItem>
         <DropdownMenuSeparator />
         <DropdownMenuItem
           data-testid="sign-out"
-          onSelect={() => void signOut()}
+          onSelect={() => void signOut(isAdmin ? "/admin" : "/account")}
           className="flex items-center gap-2"
         >
           <LogOut className="size-4" />

@@ -12,7 +12,7 @@ type AuthState = {
   session: Session | null;
   ready: boolean;
   isAdmin: boolean;
-  signOut: () => Promise<void>;
+  signOut: (destination?: "/admin" | "/account") => Promise<void>;
 };
 
 const Ctx = createContext<AuthState>({
@@ -61,11 +61,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     };
   }, [session?.user.id]);
 
-  async function signOut() {
+  async function signOut(destination: "/admin" | "/account" = SIGN_IN_PATH) {
     await queryClient.cancelQueries();
     queryClient.clear();
     await supabase.auth.signOut();
-    navigate({ to: SIGN_IN_PATH, replace: true });
+    navigate({ to: destination, replace: true });
   }
 
   return (

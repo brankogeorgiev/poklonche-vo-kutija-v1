@@ -92,11 +92,11 @@ describe("Header account button", () => {
     expect(await screen.findByRole("link", { name: /Најава/ })).toBeInTheDocument();
   });
 
-  it("offers sign in to the admin page while nobody is signed in", async () => {
+  it("offers sign in to the customer account page while nobody is signed in", async () => {
     renderAuth();
 
     const link = await screen.findByRole("link", { name: /Најава/ });
-    expect(link).toHaveAttribute("href", "/admin");
+    expect(link).toHaveAttribute("href", "/account");
     expect(screen.queryByText("Одјава")).toBeNull();
   });
 
@@ -123,7 +123,7 @@ describe("Header account button", () => {
     await waitFor(() => expect(h.signOut).toHaveBeenCalled());
     expect(cancel).toHaveBeenCalled();
     expect(clear).toHaveBeenCalled();
-    expect(h.navigate).toHaveBeenCalledWith({ to: "/admin", replace: true });
+    expect(h.navigate).toHaveBeenCalledWith({ to: "/account", replace: true });
     await closeAccountMenu(unmount);
   });
 

@@ -29,7 +29,7 @@ export const Route = createFileRoute("/admin")({
   component: Admin,
 });
 
-type OrderRow = { id: string; box_id: string; customer_name: string; phone: string; email: string | null; address: string; delivery_date: string | null; gift_message: string | null; notes: string | null; status: string; created_at: string; fulfillment: string; total_price: number | null; custom_details: unknown };
+type OrderRow = { id: string; box_id: string; customer_name: string; phone: string; email: string | null; address: string; delivery_date: string | null; gift_message: string | null; notes: string | null; status: string; created_at: string; fulfillment: string; total_price: number | null; custom_details: unknown; quantity: number; discount_percent: number; discount_amount: number };
 const statuses = ["new", "in_progress", "delivered"] as const;
 const statusDots: Record<string, string> = { new: "bg-accent", in_progress: "bg-secondary-foreground", delivered: "bg-primary" };
 
@@ -94,14 +94,14 @@ function Orders() {
   if (isAdmin === false) return (
     <section className="mx-auto max-w-md px-4 py-20 text-center">
       <p>Оваа сметка нема пристап до нарачките.</p>
-      <button onClick={signOut} className="mt-4 underline">Одјава</button>
+      <button onClick={() => void signOut()} className="mt-4 underline">Одјава</button>
     </section>
   );
   return (
     <section className="mx-auto max-w-6xl px-4 py-12">
       <div className="flex justify-between items-center mb-6">
         <h1 className="text-4xl text-primary">Нарачки</h1>
-        <button onClick={signOut} className="text-sm underline">Одјава</button>
+        <button onClick={() => void signOut()} className="text-sm underline">Одјава</button>
       </div>
       {isAdmin && <Tabs defaultValue="orders">
         <TabsList className="mb-6 flex h-auto flex-wrap">
@@ -121,7 +121,8 @@ function Orders() {
           {rows.map((o) => (
             <div key={o.id} className="rounded-2xl bg-card p-5 grid md:grid-cols-[1fr_auto] gap-4">
               <div className="text-sm space-y-1">
-                <p className="font-display text-2xl">{o.box_id === "custom" ? "Сопствена кутија" : boxes.find((b) => b.id === o.box_id)?.name.mk ?? o.box_id}{o.total_price ? ` · ${o.total_price} ден.` : ""}</p>
+                <p className="font-display text-2xl">{o.box_id === "custom" ? "Сопствена кутија" : boxes.find((b) => b.id === o.box_id)?.name.mk ?? o.box_id}{o.quantity > 1 ? ` × ${o.quantity}` : ""}{o.total_price !== null ? ` · ${o.total_price} ден.` : ""}</p>
+                {o.discount_amount > 0 && <p className="text-primary">{t("discount")} {o.discount_percent}% · −{o.discount_amount} ден.</p>}
                 {Array.isArray(o.custom_details) && <ul className="list-disc pl-5">{(o.custom_details as string[]).map((l) => <li key={l}>{l}</li>)}</ul>}
                 <p className="font-medium">{o.fulfillment === "pickup" ? "Лично подигнување" : "Достава"}</p>
                 <p><b>{o.customer_name}</b> · {o.phone}{o.email ? ` · ${o.email}` : ""}</p>

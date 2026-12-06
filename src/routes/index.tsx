@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { ArrowRight } from "lucide-react";
-import { formatPrice } from "@/lib/boxes";
+import { BoxPrice } from "@/components/BoxPrice";
 import { boxesOptions } from "@/lib/catalog";
 import { useLang } from "@/lib/i18n";
 
@@ -63,7 +63,7 @@ function Index() {
             <Link key={box.id} to="/order" search={{ box: box.id }} className="group">
               <img src={box.img} alt={box.name[lang]} className="rounded-2xl aspect-[4/5] object-cover w-full group-hover:opacity-90" />
               <p className="mt-3 font-display text-2xl">{box.name[lang]}</p>
-              <p className="text-muted-foreground">{formatPrice(box.price)}</p>
+              <BoxPrice price={box.price} discountPercent={box.discountPercent} className="mt-1" />
             </Link>
           ))}
         </div>

@@ -71,6 +71,7 @@ function OrderHistory() {
   const { session, signOut } = useAuthSession();
   const userId = session!.user.id;
   const orders = useQuery(myOrdersOptions(userId));
+  const rows = orders.data ?? [];
   const boxes = useQuery(boxesOptions).data ?? [];
   const statusLabel: Record<string, string> = { new: t('status_new'), in_progress: t('status_in_progress'), delivered: t('status_delivered') };
   return <section className="mx-auto max-w-5xl px-4 py-12">
@@ -79,11 +80,11 @@ function OrderHistory() {
       <Button variant="outline" onClick={() => void signOut('/account')} className="rounded-full"><LogOut />{t('logout')}</Button>
     </div>
     <div className="mt-10">
-      {orders.isPending ? <p>{t('sending')}</p> : orders.isError ? <p role="alert">{t('err')}</p> : !orders.data.length ? <div className="rounded-3xl bg-card px-6 py-16 text-center"><Package className="mx-auto size-10 text-accent" /><h2 className="mt-4 text-3xl">{t('no_orders')}</h2><p className="mt-2 text-muted-foreground">{t('no_orders_text')}</p><Link to="/boxes" className="mt-6 inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-primary-foreground">{t('see_all')}<ArrowRight className="size-4" /></Link></div> : <div className="space-y-4">{orders.data.map((o) => {
+      {orders.isPending ? <p>{t('sending')}</p> : orders.isError ? <p role="alert">{t('err')}</p> : !rows.length ? <div className="rounded-3xl bg-card px-6 py-16 text-center"><Package className="mx-auto size-10 text-accent" /><h2 className="mt-4 text-3xl">{t('no_orders')}</h2><p className="mt-2 text-muted-foreground">{t('no_orders_text')}</p><Link to="/boxes" className="mt-6 inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-primary-foreground">{t('see_all')}<ArrowRight className="size-4" /></Link></div> : <div className="space-y-4">{rows.map((o) => {
         const box = boxes.find((b) => b.id === o.box_id);
         return <article key={o.id} className="rounded-2xl bg-card p-5 shadow-sm sm:p-6">
           <div className="flex flex-wrap items-start justify-between gap-3">
-            <div><h2 className="font-display text-3xl">{o.box_id === 'custom' ? t('custom_box') : box?.name[lang] ?? o.box_id}</h2><p className="mt-1 text-xs text-muted-foreground">{new Date(o.created_at).toLocaleString(lang === 'mk' ? 'mk-MK' : 'en-GB')}</p></div>
+            <div><h2 className="font-display text-3xl">{o.box_id === 'custom' ? t('custom_box') : box?.name[lang] ?? o.box_id}{o.quantity > 1 ? ` × ${o.quantity}` : ''}</h2><p className="mt-1 text-xs text-muted-foreground">{new Date(o.created_at).toLocaleString(lang === 'mk' ? 'mk-MK' : 'en-GB')}</p></div>
             <span className="rounded-full bg-secondary px-3 py-1 text-xs text-secondary-foreground">{statusLabel[o.status] ?? o.status}</span>
           </div>
           {Array.isArray(o.custom_details) && <ul className="mt-3 list-disc pl-5 text-sm text-muted-foreground">{(o.custom_details as string[]).map((line) => <li key={line}>{line}</li>)}</ul>}

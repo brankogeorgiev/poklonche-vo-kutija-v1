@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
-import { formatPrice } from "@/lib/boxes";
+import { BoxPrice } from "@/components/BoxPrice";
 import { boxesOptions } from "@/lib/catalog";
 import { useLang } from "@/lib/i18n";
 
@@ -33,7 +33,7 @@ function Boxes() {
               <h2 className="text-2xl">{box.name[lang]}</h2>
               <p className="text-foreground/70 text-sm mt-1 flex-1">{box.desc[lang]}</p>
               <div className="mt-4 flex items-center justify-between">
-                <span className="text-primary font-medium">{formatPrice(box.price)}</span>
+                <BoxPrice price={box.price} discountPercent={box.discountPercent} />
                 <Link to="/order" search={{ box: box.id }} className="rounded-full bg-primary px-4 py-2 text-sm text-primary-foreground hover:bg-primary/90">{t("order_this")}</Link>
               </div>
             </div>

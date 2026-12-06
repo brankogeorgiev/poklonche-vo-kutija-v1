@@ -3,6 +3,8 @@ import { useState } from "react";
 import { OrderForm, ThankYou } from "@/components/OrderForm";
 import { useQuery } from "@tanstack/react-query";
 import { formatPrice } from "@/lib/boxes";
+import { BoxPrice } from "@/components/BoxPrice";
+import { discountedPrice } from "@/lib/discounts";
 import { boxesOptions } from "@/lib/catalog";
 import { useLang } from "@/lib/i18n";
 
@@ -42,14 +44,14 @@ function Order() {
           <div className="mt-8">
             <img src={selected.img} alt={selected.name[lang]} className="rounded-2xl aspect-[4/5] object-cover w-full" />
             <p className="mt-3 font-display text-2xl">{selected.name[lang]}</p>
-            <p className="text-primary">{formatPrice(selected.price)}</p>
+            <BoxPrice price={selected.price} discountPercent={selected.discountPercent} className="mt-1" />
           </div>
         )}
       </div>
-      <OrderForm boxId={boxId} totalPrice={selected?.price ?? 0} onDone={() => setDone(true)}>
+      <OrderForm boxId={boxId} totalPrice={selected?.price ?? 0} discountPercent={selected?.discountPercent ?? 0} onDone={() => setDone(true)}>
         <label className="block"><span className="text-sm">{t("f_box")}</span>
           <select value={boxId} onChange={(e) => setBoxId(e.target.value)} className={field}>
-            {boxes.map((b) => <option key={b.id} value={b.id}>{b.name[lang]} — {formatPrice(b.price)}</option>)}
+            {boxes.map((b) => <option key={b.id} value={b.id}>{b.name[lang]} — {formatPrice(discountedPrice(b.price, b.discountPercent))}</option>)}
           </select></label>
       </OrderForm>
     </section>

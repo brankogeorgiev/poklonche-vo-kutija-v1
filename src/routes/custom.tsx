@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { emptySelection, totalPrice, describe, toggleOption, type Selection } from "@/lib/custom";
-import { builderOptions } from "@/lib/catalog";
+import { builderOptions, shopSettingsOptions } from "@/lib/catalog";
 import { formatPrice } from "@/lib/boxes";
 import { useLang } from "@/lib/i18n";
 import { OrderForm, ThankYou } from "@/components/OrderForm";
@@ -28,6 +28,8 @@ function Custom() {
   const [message, setMessage] = useState("");
   const [done, setDone] = useState(false);
   const steps = useQuery(builderOptions).data ?? [];
+  const shop = useQuery(shopSettingsOptions).data;
+  const customDiscount = shop?.custom_discount_percent ?? 0;
   const total = totalPrice(steps, sel);
   const labels = [...steps.map((s) => s[lang]), t("step_message"), t("step_review")];
   const step = steps[i];
@@ -79,7 +81,7 @@ function Custom() {
             </>
           )}
           {i === steps.length + 1 && (
-            <OrderForm boxId="custom" totalPrice={total} customDetails={describe(steps, sel, "mk")} hideMessage giftMessage={message} onDone={() => setDone(true)} />
+            <OrderForm boxId="custom" totalPrice={total} discountPercent={customDiscount} customDetails={describe(steps, sel, "mk")} hideMessage giftMessage={message} onDone={() => setDone(true)} />
           )}
           <div className="mt-6 flex justify-between">
             <button disabled={i === 0} onClick={() => setI(i - 1)} className="rounded-full border border-primary px-5 py-2 text-primary disabled:opacity-40">{t("back")}</button>
@@ -91,6 +93,7 @@ function Custom() {
           <ul className="mt-3 space-y-1 text-sm">{describe(steps, sel, lang).map((l) => <li key={l}>{l}</li>)}</ul>
           {message && <p className="mt-3 text-sm italic">„{message}“</p>}
           <p className="mt-4 border-t border-border pt-3 flex justify-between"><span>{t("total")}</span><span className="text-primary font-medium">{formatPrice(total)}</span></p>
+          {customDiscount > 0 && <p className="mt-1 text-right text-sm text-primary">{t("discount")} {customDiscount}%</p>}
         </aside>
       </div>
     </section>
